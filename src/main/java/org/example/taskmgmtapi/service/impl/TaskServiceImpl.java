@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.example.taskmgmtapi.domain.Task;
 import org.example.taskmgmtapi.domain.TaskPriority;
 import org.example.taskmgmtapi.domain.TaskStatus;
+import org.example.taskmgmtapi.exception.TaskNotFoundException;
 import org.example.taskmgmtapi.repository.TaskRepository;
 import org.example.taskmgmtapi.service.TaskService;
 import org.springframework.stereotype.Service;
@@ -26,7 +27,7 @@ public class TaskServiceImpl implements TaskService {
     @Override
     public Task getTaskById(Long id) {
         return taskRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Task not found with id: " + id));
+                .orElseThrow(() -> new TaskNotFoundException(id));
     }
 
     @Override
