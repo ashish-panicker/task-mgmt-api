@@ -3,3 +3,49 @@ server:
 spring:
   application:
     name: task-mgmt-api
+  datasource:
+    url: jdbc:mysql://localhost:3306/task_management_db?useSSL=false&serverTimezone=UTC
+    username: root
+    password: password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update   # change to validate in prod
+    show-sql: false      # handled via logging
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+        generate_statistics: false
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+logging:
+  level:
+    root: INFO
+
+    # Spring framework logs
+    org.springframework: INFO
+
+    # Hibernate SQL
+    org.hibernate.SQL: DEBUG
+
+    # Hibernate bind parameters
+    org.hibernate.orm.jdbc.bind: TRACE
+
+    # Application logs
+    com.example.taskmanagement: DEBUG
+
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} %-5level %logger{36} - %msg%n"
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+    tagsSorter: alpha
