@@ -1,5 +1,9 @@
 package org.example.taskmgmtapi.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.example.taskmgmtapi.domain.Task;
@@ -18,10 +22,16 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/tasks")
 @RequiredArgsConstructor
+@Tag(name = "Task APIs", description = "Operations related to task management")
 public class TaskController {
 
     private final TaskService taskService;
 
+    @Operation(summary = "Create a new task", description = "Creates a task with title, description and priority")
+    @ApiResponses({
+            @ApiResponse(responseCode = "201", description = "Task created successfully"),
+            @ApiResponse(responseCode = "400", description = "Validation error")
+    })
     @PostMapping
     public ResponseEntity<TaskResponse> createTask(
             @Valid @RequestBody TaskCreateRequest request) {
@@ -49,6 +59,11 @@ public class TaskController {
         );
     }
 
+    @Operation(summary = "Get task by ID")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Task found"),
+            @ApiResponse(responseCode = "404", description = "Task not found")
+    })
     @GetMapping("/{id}")
     public ResponseEntity<TaskResponse> getTaskById(@PathVariable Long id) {
         return ResponseEntity.ok(
@@ -97,6 +112,11 @@ public class TaskController {
         );
     }
 
+    @Operation(summary = "Delete a task")
+    @ApiResponses({
+            @ApiResponse(responseCode = "204", description = "Task deleted"),
+            @ApiResponse(responseCode = "404", description = "Task not found")
+    })
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteTask(@PathVariable Long id) {
         taskService.deleteTask(id);
