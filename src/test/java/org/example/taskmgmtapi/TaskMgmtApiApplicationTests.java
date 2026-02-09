@@ -1,0 +1,13 @@
+package org.example.taskmgmtapi;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class TaskMgmtApiApplicationTests {
+
+    @Test
+    void contextLoads() {
+    }
+
+}
